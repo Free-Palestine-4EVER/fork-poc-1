@@ -14,27 +14,27 @@ jobs:
         shell: bash
         run: |
           set +e
-          rm -f out.txt rpc_ok.txt
+          ok=0
+          rm -f out.txt
           for RPC in https://eth.llamarpc.com https://eth.merkle.io https://1rpc.io/eth https://ethereum-rpc.publicnode.com https://eth.drpc.org; do
-            echo "=== trying $RPC ===" | tee -a out.txt
+            echo "=== trying $RPC ===" >> out.txt
             forge test --fork-url "$RPC" --fork-block-number 26731663 -vvv >> out.txt 2>&1
             rc=$?
-            if [ $rc -eq 0 ] && grep -q "Suite result: ok" out.txt; then
-              echo "RPC_OK=$RPC" > rpc_ok.txt
-              break
-            fi
+            if [ $rc -eq 0 ] && grep -q "Suite result: ok" out.txt; then ok=1; break; fi
             echo "=== retry (rc=$rc) ===" >> out.txt
           done
-          echo "=== SUMMARY ==="
-          grep -E "Ran [0-9]+ tests?|Suite result|\\[PASS\\]|\\[FAIL\\]|RPC_OK" out.txt || true
-      - name: Annotations
+          echo "TEST_OK=$ok" >> out.txt
+          tail -c 20000 out.txt
+          if [ $ok -ne 1 ]; then exit 1; fi
+      - name: Publish result issue
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          if [ ! -f out.txt ]; then echo "::error::no out.txt"; exit 0; fi
-          grep -E "Ran [0-9]+ tests?|Suite result|\\[PASS\\]|\\[FAIL\\]|Error|error:" out.txt | head -60 | while IFS= read -r line; do
-            echo "::notice::$line"
-          done
+          if [ ! -f out.txt ]; then echo "no out.txt" > out.txt; fi
+          head -c 60000 out.txt > issue.txt
+          gh issue create --title "poc run ${{ github.run_id }}" --body-file issue.txt || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
