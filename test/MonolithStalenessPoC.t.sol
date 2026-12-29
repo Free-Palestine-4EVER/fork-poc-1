@@ -39,12 +39,12 @@ interface ILenderLike {
 /// Run: forge test --fork-url $ETH_RPC --fork-block-number 26731663 -vvv
 contract MonolithStalenessPoC is Test {
     // SwanUSD / wstETH market
-    ILenderLike constant SWAN = ILenderLike(0x4ed5c72816abc1b67ac31ddabe31cff4a8c56a15);
+    ILenderLike constant SWAN = ILenderLike(0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15);
     IERC20Like constant WSTETH = IERC20Like(0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0);
 
     // pUSD / PDR market #2 (static $10 feed, 8,760 h staleness threshold, not reduce-only)
-    ILenderLike constant PUSD = ILenderLike(0x7360f85b7c8da547ef1c0a01601dadf9b81ed132);
-    IERC20Like constant PDR = IERC20Like(0xd2047c3d625ac35226973c0aa6e5c36f4bb10b85);
+    ILenderLike constant PUSD = ILenderLike(0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132);
+    IERC20Like constant PDR = IERC20Like(0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85);
 
     address victim = address(0xBEEF01);
     address attacker = address(0xBEEF02);
