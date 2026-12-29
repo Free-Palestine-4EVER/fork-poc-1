@@ -1,7 +1,10 @@
-scan block=26732488 (fork block 26731663) rpc=https://ethereum-rpc.publicnode.com
-==== SwanUSD 0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15 @ block 26732488 ====
+scan block=26732511 (fork block 26731663) rpc=https://ethereum-rpc.publicnode.com
+keccak_ok=false totalSupplySel=0x1488b70d
+sels {"coll":"0x751df429","debt":"0xd9271c08","red":"0xdfb01d14","price":"0xfdd1daec","cf":"0x2c61cab5","fee":"0x93b6c65b","th":"0x843df437","tfd":"0x77911ea9","tpd":"0x47e47078"}
+==== SwanUSD 0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15 @ block 26732511 ====
+cf call failed sel=0x2c61cab5 err={"code":3,"message":"execution reverted","data":"0x"}
 Error: {"code":3,"message":"execution reverted","data":"0x"}
     at rpc (file:///home/runner/work/fork-poc-1/fork-poc-1/scripts/scan.mjs:58:26)
     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async main (file:///home/runner/work/fork-poc-1/fork-poc-1/scripts/scan.mjs:150:22)
+    at async main (file:///home/runner/work/fork-poc-1/fork-poc-1/scripts/scan.mjs:154:15)
 SCAN_FAILED
