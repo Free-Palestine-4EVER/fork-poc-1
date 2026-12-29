@@ -1,0 +1,130 @@
+Installing forge-std in /home/runner/work/fork-poc-1/fork-poc-1/lib/forge-std (url: https://github.com/foundry-rs/forge-std, tag: None)
+Cloning into '/home/runner/work/fork-poc-1/fork-poc-1/lib/forge-std'...
+    Installed forge-std tag=v1.18.0@429be6ed31a005436cf769b5919680a53d3cefac
+lib/forge-std/src/Test.sol
+=== trying https://eth.llamarpc.com ===
+Compiling 20 files with Solc 0.8.24
+Solc 0.8.24 finished in 354.09ms
+Error: Compiler run failed:
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:42:45:
+   |
+42 |     ILenderLike constant SWAN = ILenderLike(0x4ed5c72816abc1b67ac31ddabe31cff4a8c56a15);
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:46:45:
+   |
+46 |     ILenderLike constant PUSD = ILenderLike(0x7360f85b7c8da547ef1c0a01601dadf9b81ed132);
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:47:42:
+   |
+47 |     IERC20Like constant PDR = IERC20Like(0xd2047c3d625ac35226973c0aa6e5c36f4bb10b85);
+   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=== retry (rc=1) ===
+=== trying https://eth.merkle.io ===
+Compiling 20 files with Solc 0.8.24
+Solc 0.8.24 finished in 350.45ms
+Error: Compiler run failed:
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:42:45:
+   |
+42 |     ILenderLike constant SWAN = ILenderLike(0x4ed5c72816abc1b67ac31ddabe31cff4a8c56a15);
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:46:45:
+   |
+46 |     ILenderLike constant PUSD = ILenderLike(0x7360f85b7c8da547ef1c0a01601dadf9b81ed132);
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:47:42:
+   |
+47 |     IERC20Like constant PDR = IERC20Like(0xd2047c3d625ac35226973c0aa6e5c36f4bb10b85);
+   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=== retry (rc=1) ===
+=== trying https://1rpc.io/eth ===
+Compiling 20 files with Solc 0.8.24
+Solc 0.8.24 finished in 353.68ms
+Error: Compiler run failed:
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:42:45:
+   |
+42 |     ILenderLike constant SWAN = ILenderLike(0x4ed5c72816abc1b67ac31ddabe31cff4a8c56a15);
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:46:45:
+   |
+46 |     ILenderLike constant PUSD = ILenderLike(0x7360f85b7c8da547ef1c0a01601dadf9b81ed132);
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:47:42:
+   |
+47 |     IERC20Like constant PDR = IERC20Like(0xd2047c3d625ac35226973c0aa6e5c36f4bb10b85);
+   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=== retry (rc=1) ===
+=== trying https://ethereum-rpc.publicnode.com ===
+Compiling 20 files with Solc 0.8.24
+Solc 0.8.24 finished in 349.88ms
+Error: Compiler run failed:
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:42:45:
+   |
+42 |     ILenderLike constant SWAN = ILenderLike(0x4ed5c72816abc1b67ac31ddabe31cff4a8c56a15);
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:46:45:
+   |
+46 |     ILenderLike constant PUSD = ILenderLike(0x7360f85b7c8da547ef1c0a01601dadf9b81ed132);
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:47:42:
+   |
+47 |     IERC20Like constant PDR = IERC20Like(0xd2047c3d625ac35226973c0aa6e5c36f4bb10b85);
+   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=== retry (rc=1) ===
+=== trying https://eth.drpc.org ===
+Compiling 20 files with Solc 0.8.24
+Solc 0.8.24 finished in 356.06ms
+Error: Compiler run failed:
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:42:45:
+   |
+42 |     ILenderLike constant SWAN = ILenderLike(0x4ed5c72816abc1b67ac31ddabe31cff4a8c56a15);
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0x7360f85B7c8dA547Ef1c0a01601Dadf9b81ed132". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:46:45:
+   |
+46 |     ILenderLike constant PUSD = ILenderLike(0x7360f85b7c8da547ef1c0a01601dadf9b81ed132);
+   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (9429): This looks like an address but has an invalid checksum. Correct checksummed address: "0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+SyntaxError: This looks like an address but has an invalid checksum. Correct checksummed address: "0xd2047c3d625AC35226973C0AA6E5C36F4BB10b85". If this is not used as an address, please prepend '00'. For more information please see https://docs.soliditylang.org/en/develop/types.html#address-literals
+  --> test/MonolithStalenessPoC.t.sol:47:42:
+   |
+47 |     IERC20Like constant PDR = IERC20Like(0xd2047c3d625ac35226973c0aa6e5c36f4bb10b85);
+   |                                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+=== retry (rc=1) ===
+TEST_OK=0
