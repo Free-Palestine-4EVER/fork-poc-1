@@ -1,10 +1,27 @@
-scan block=26732511 (fork block 26731663) rpc=https://ethereum-rpc.publicnode.com
-keccak_ok=false totalSupplySel=0x1488b70d
-sels {"coll":"0x751df429","debt":"0xd9271c08","red":"0xdfb01d14","price":"0xfdd1daec","cf":"0x2c61cab5","fee":"0x93b6c65b","th":"0x843df437","tfd":"0x77911ea9","tpd":"0x47e47078"}
-==== SwanUSD 0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15 @ block 26732511 ====
-cf call failed sel=0x2c61cab5 err={"code":3,"message":"execution reverted","data":"0x"}
-Error: {"code":3,"message":"execution reverted","data":"0x"}
-    at rpc (file:///home/runner/work/fork-poc-1/fork-poc-1/scripts/scan.mjs:58:26)
-    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
-    at async main (file:///home/runner/work/fork-poc-1/fork-poc-1/scripts/scan.mjs:154:15)
-SCAN_FAILED
+scan block=26732821 (fork block 26731663) rpc=https://ethereum-rpc.publicnode.com
+keccak_ok=true totalSupplySel=0x18160ddd
+sels {"coll":"0x29bc969d","debt":"0xa5537620","red":"0x76db6c8d","price":"0xf7683bbc","cf":"0xdf011c41","fee":"0x09f6442c","th":"0xa84f6ebb","tfd":"0xcb120c3a","tpd":"0xfb529d33"}
+==== SwanUSD 0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15 @ block 26732821 ====
+price=1,972.33 cf=8500 feeBps=175 stalenessThresholdH=30
+addresses=0 logCalls=105 fails=1328 chunk=93
+positions=0 withDebt=0 collateralValue=0 debt=0
+ltv% buckets [<50, 50-65, 65-75, 75-81.5, 81.5-85, >85]=0,0,0,0,0,0
+now f=1: liquidatablePositions=0 liqProfit=0 liqCollateralSeized=0 liqCoinSpent=0 | redeemProfit=0 redeemCoin=0 | TOTAL attacker profit=0
+stale+1h f=23/24: liquidatablePositions=0 liqProfit=0 liqCollateralSeized=0 liqCoinSpent=0 | redeemProfit=0 redeemCoin=0 | TOTAL attacker profit=0
+stale+6h f=3/4: liquidatablePositions=0 liqProfit=0 liqCollateralSeized=0 liqCoinSpent=0 | redeemProfit=0 redeemCoin=0 | TOTAL attacker profit=0
+stale+12h f=1/2: liquidatablePositions=0 liqProfit=0 liqCollateralSeized=0 liqCoinSpent=0 | redeemProfit=0 redeemCoin=0 | TOTAL attacker profit=0
+stale+23h f=1/24: liquidatablePositions=0 liqProfit=0 liqCollateralSeized=0 liqCoinSpent=0 | redeemProfit=0 redeemCoin=0 | TOTAL attacker profit=0
+sentinel writeOff maxTake (all collateral) = 0
+top positions:
+==== invUSD 0xf8b349da9244253288f6853835e6582955fd49c9 @ block 26732821 ====
+price=4.21 cf=6500 feeBps=250 stalenessThresholdH=24
+addresses=0 logCalls=99 fails=1979 chunk=93
+positions=0 withDebt=0 collateralValue=0 debt=0
+ltv% buckets [<50, 50-65, 65-75, 75-81.5, 81.5-85, >85]=0,0,0,0,0,0
+now f=1: liquidatablePositions=0 liqProfit=0 liqCollateralSeized=0 liqCoinSpent=0 | redeemProfit=0 redeemCoin=0 | TOTAL attacker profit=0
+stale+1h f=23/24: liquidatablePositions=0 liqProfit=0 liqCollateralSeized=0 liqCoinSpent=0 | redeemProfit=0 redeemCoin=0 | TOTAL attacker profit=0
+stale+6h f=3/4: liquidatablePositions=0 liqProfit=0 liqCollateralSeized=0 liqCoinSpent=0 | redeemProfit=0 redeemCoin=0 | TOTAL attacker profit=0
+stale+12h f=1/2: liquidatablePositions=0 liqProfit=0 liqCollateralSeized=0 liqCoinSpent=0 | redeemProfit=0 redeemCoin=0 | TOTAL attacker profit=0
+stale+23h f=1/24: liquidatablePositions=0 liqProfit=0 liqCollateralSeized=0 liqCoinSpent=0 | redeemProfit=0 redeemCoin=0 | TOTAL attacker profit=0
+sentinel writeOff maxTake (all collateral) = 0
+top positions:
