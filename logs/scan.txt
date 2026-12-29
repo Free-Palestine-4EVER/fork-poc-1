@@ -1,0 +1,6 @@
+==== SwanUSD 0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15 @ block 26731663 ====
+Error: {"code":-32602,"message":"Archive requests require a personal token. Get one at: https://crypto.allnodes.com/publicnode"}
+    at rpc (file:///home/runner/work/fork-poc-1/fork-poc-1/scripts/scan.mjs:57:26)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async main (file:///home/runner/work/fork-poc-1/fork-poc-1/scripts/scan.mjs:147:22)
+SCAN_FAILED
