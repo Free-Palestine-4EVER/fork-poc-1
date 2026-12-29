@@ -10,12 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
       - uses: foundry-rs/foundry-toolchain@v1
       - name: Install forge-std
         shell: bash
         run: |
-          forge install foundry-rs/forge-std --no-commit 2>&1 | tee install.txt || true
-          ls lib/forge-std/src/Test.sol 2>&1 | tee -a install.txt || true
+          rm -f install.txt
+          if [ ! -f lib/forge-std/src/Test.sol ]; then
+            forge install foundry-rs/forge-std --no-commit 2>&1 | tee install.txt || true
+          fi
+          ls lib/forge-std/src/Test.sol 2>&1 | tee -a install.txt || echo "MISSING forge-std" >> install.txt
       - name: Run fork PoC
         id: run
         shell: bash
@@ -43,7 +48,7 @@ jobs:
           head -c 250000 out.txt > logs/out.txt
           git config user.email "actions@github.com"
           git config user.name "github-actions"
-          git add logs/out.txt
+          git add -f logs/out.txt
           git diff --cached --quiet || git commit -m "log ${{ github.run_id }}"
           git push || true
       - uses: actions/upload-artifact@v4
