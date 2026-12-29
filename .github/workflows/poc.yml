@@ -1,0 +1,42 @@
+name: poc
+on: [push, workflow_dispatch]
+
+jobs:
+  fork-poc:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Install forge-std
+        run: forge install foundry-rs/forge-std --no-commit || true
+      - name: Run fork PoC
+        id: run
+        shell: bash
+        run: |
+          set +e
+          rm -f out.txt rpc_ok.txt
+          for RPC in https://eth.llamarpc.com https://eth.merkle.io https://1rpc.io/eth https://ethereum-rpc.publicnode.com https://eth.drpc.org; do
+            echo "=== trying $RPC ===" | tee -a out.txt
+            forge test --fork-url "$RPC" --fork-block-number 26731663 -vvv >> out.txt 2>&1
+            rc=$?
+            if [ $rc -eq 0 ] && grep -q "Suite result: ok" out.txt; then
+              echo "RPC_OK=$RPC" > rpc_ok.txt
+              break
+            fi
+            echo "=== retry (rc=$rc) ===" >> out.txt
+          done
+          echo "=== SUMMARY ==="
+          grep -E "Ran [0-9]+ tests?|Suite result|\\[PASS\\]|\\[FAIL\\]|RPC_OK" out.txt || true
+      - name: Annotations
+        if: always()
+        shell: bash
+        run: |
+          if [ ! -f out.txt ]; then echo "::error::no out.txt"; exit 0; fi
+          grep -E "Ran [0-9]+ tests?|Suite result|\\[PASS\\]|\\[FAIL\\]|Error|error:" out.txt | head -60 | while IFS= read -r line; do
+            echo "::notice::$line"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forge-output
+          path: out.txt
