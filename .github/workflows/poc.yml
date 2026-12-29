@@ -29,7 +29,7 @@ jobs:
           ok=0
           rm -f out.txt
           cat install.txt >> out.txt
-          for RPC in https://eth.llamarpc.com https://eth.merkle.io https://1rpc.io/eth https://ethereum-rpc.publicnode.com https://eth.drpc.org; do
+          for RPC in https://eth.llamarpc.com https://1rpc.io/eth https://ethereum-rpc.publicnode.com https://eth.drpc.org https://eth.merkle.io; do
             echo "=== trying $RPC ===" >> out.txt
             forge test --fork-url "$RPC" --fork-block-number 26731663 -vvv >> out.txt 2>&1
             rc=$?
@@ -39,20 +39,30 @@ jobs:
           echo "TEST_OK=$ok" >> out.txt
           tail -c 20000 out.txt
           if [ $ok -ne 1 ]; then exit 1; fi
-      - name: Commit log to repo
+      - name: Scan positions
         if: always()
         shell: bash
         run: |
-          if [ ! -f out.txt ]; then echo "no out.txt" > out.txt; fi
           mkdir -p logs
+          node scripts/scan.mjs > logs/scan.txt 2>&1 || echo "SCAN_FAILED" >> logs/scan.txt
+          head -c 6000 logs/scan.txt
+      - name: Commit logs to repo
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p logs
+          if [ ! -f out.txt ]; then echo "no out.txt" > out.txt; fi
           head -c 250000 out.txt > logs/out.txt
+          if [ ! -f logs/scan.txt ]; then echo "no scan" > logs/scan.txt; fi
           git config user.email "actions@github.com"
           git config user.name "github-actions"
-          git add -f logs/out.txt
-          git diff --cached --quiet || git commit -m "log ${{ github.run_id }}"
+          git add -f logs/out.txt logs/scan.txt
+          git diff --cached --quiet || git commit -m "logs ${{ github.run_id }}"
           git push || true
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: forge-output
-          path: out.txt
+          path: |
+            out.txt
+            logs/scan.txt
