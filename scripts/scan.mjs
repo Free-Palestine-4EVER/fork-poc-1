@@ -141,15 +141,29 @@ const fmt = (x) => (Number(x) / 1e18).toLocaleString('en-US', { maximumFractionD
 async function main() {
   BLOCK_NUM = Number(BigInt(await rpc('eth_blockNumber', [])));
   console.log('scan block=' + BLOCK_NUM + ' (fork block ' + FORK_BLOCK + ') rpc=' + RPC);
+  console.log('keccak_ok=' + (keccakHex('') === 'c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470') + ' totalSupplySel=' + sel('totalSupply()'));
+  console.log('sels ' + JSON.stringify(SEL));
   const LENDERS = {
     SwanUSD: { a: '0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15', from: 26600000 },
     invUSD: { a: '0xf8b349da9244253288f6853835e6582955fd49c9', from: 26540000 },
   };
   for (const [name, l] of Object.entries(LENDERS)) {
     console.log('==== ' + name + ' ' + l.a + ' @ block ' + BLOCK_NUM + ' ====');
-    const priceHex = await callAt(l.a, SEL.price);
+    let cfHex;
+    try {
+      cfHex = await callAt(l.a, SEL.cf);
+    } catch (e) {
+      console.log('cf call failed sel=' + SEL.cf + ' err=' + e.message);
+      throw e;
+    }
+    let priceHex;
+    try {
+      priceHex = await callAt(l.a, SEL.price);
+    } catch (e) {
+      console.log('price call failed sel=' + SEL.price + ' err=' + e.message);
+      throw e;
+    }
     const price = U('0x' + priceHex.slice(2, 66));
-    const cfHex = await callAt(l.a, SEL.cf);
     const cf = U(cfHex);
     const feeHex = await callAt(l.a, SEL.fee);
     const fee = U(feeHex);
