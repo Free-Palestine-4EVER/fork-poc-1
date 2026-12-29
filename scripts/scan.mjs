@@ -1,8 +1,9 @@
 // Enumerates borrow positions from PositionAdjusted logs and computes what an attacker can take
 // at various points of the oracle staleness window. Runs in CI (node scripts/scan.mjs).
 const RPC = process.env.RPC_URL || 'https://ethereum-rpc.publicnode.com';
-const BLOCK_NUM = Number(process.env.FORK_BLOCK || 26731663);
-const BLOCK = '0x' + BLOCK_NUM.toString(16);
+const FORK_BLOCK = 26731663;
+let BLOCK = 'latest';
+let BLOCK_NUM = 0;
 
 const WAD = 10n ** 18n;
 const MIN_LIQ = 10000n * WAD;
@@ -69,7 +70,7 @@ const W = (x) => x.toString().padStart(64, '0').slice(-64);
 
 async function scanLogs(lender, fromBlock) {
   const addrs = new Set();
-  let chunk = 2000;
+  let chunk = 1500;
   let s = fromBlock;
   let fails = 0, calls = 0;
   while (s <= BLOCK_NUM) {
@@ -81,7 +82,7 @@ async function scanLogs(lender, fromBlock) {
       s = e + 1;
     } catch (err) {
       fails++;
-      if (chunk > 250) { chunk = Math.floor(chunk / 2); } else { s = e + 1; }
+      if (chunk > 120) { chunk = Math.floor(chunk / 2); } else { s = e + 1; }
     }
   }
   return { addrs: [...addrs], fails, calls, chunk };
@@ -138,6 +139,8 @@ function redeemCalc(coll, debt, price, fee, fNum, fDen) {
 const fmt = (x) => (Number(x) / 1e18).toLocaleString('en-US', { maximumFractionDigits: 2 });
 
 async function main() {
+  BLOCK_NUM = Number(BigInt(await rpc('eth_blockNumber', [])));
+  console.log('scan block=' + BLOCK_NUM + ' (fork block ' + FORK_BLOCK + ') rpc=' + RPC);
   const LENDERS = {
     SwanUSD: { a: '0x4ed5c72816aBc1b67ac31DdAbE31cff4a8c56a15', from: 26600000 },
     invUSD: { a: '0xf8b349da9244253288f6853835e6582955fd49c9', from: 26540000 },
